@@ -148,4 +148,403 @@
             display: flex;
             gap: 10px;
             padding: 6px 0;
-            border-bottom:
+            border-bottom: 1px solid #eef1f6;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            align-items: flex-start;
+        }
+        .item:last-child { border-bottom: none; }
+        .col-label {
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 4px;
+            min-width: 36px;
+            text-align: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .col-label.vert { background: var(--vert); }
+        .col-label.orange { background: var(--orange); }
+        .col-desc { color: var(--text); flex: 1; }
+        .col-desc a { color: #0066cc; text-decoration: underline; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 6px;
+        }
+        .badge.vert { background: #e8f5e9; color: #2e7d32; }
+        .badge.orange { background: #fff3e0; color: #e65100; }
+        .badge.rouge { background: #ffebee; color: #c62828; }
+        .badge.bleu { background: #e8f0fb; color: #1a3c6e; }
+    </style>
+</head>
+<body>
+<div class="modal">
+    <div class="modal-header">
+        <h2>📱 Contrathèque — Aide &amp; Conseils</h2>
+        <span>Pack v5 — 2026</span>
+    </div>
+    <div class="modal-body">
+        <nav class="sidebar">
+            <div class="sidebar-section">Général</div>
+            <button class="tab-btn active" data-tab="essentiel"><span class="num">1</span> L'Essentiel</button>
+            <button class="tab-btn" data-tab="conseils"><span class="num">2</span> Démarrage, Conseils &amp; Astuces</button>
+            <div class="sidebar-section">Onglets</div>
+            <button class="tab-btn" data-tab="contrats"><span class="num">3</span> Contrats</button>
+            <button class="tab-btn" data-tab="donnees"><span class="num">4</span> Données</button>
+            <button class="tab-btn" data-tab="suivida"><span class="num">5</span> Suivi DA</button>
+            <button class="tab-btn" data-tab="recherche"><span class="num">6</span> Recherche</button>
+            <button class="tab-btn" data-tab="are"><span class="num">7</span> ARE</button>
+            <button class="tab-btn" data-tab="tdb"><span class="num">8</span> Tableau de bord</button>
+            <button class="tab-btn" data-tab="stats"><span class="num">9</span> Stats mensuelles</button>
+            <button class="tab-btn" data-tab="frais"><span class="num">10</span> Frais réels</button>
+            <button class="tab-btn" data-tab="aide"><span class="num">11</span> Aide &amp; Liens</button>
+            <div class="sidebar-section">Version Excel</div>
+            <button class="tab-btn" data-tab="excel"><span class="num">⊞</span> Conseils Excel</button>
+        </nav>
+
+        <div class="content-area">
+
+            <!-- 1. L'ESSENTIEL -->
+            <div class="tab-content active" id="essentiel">
+                <h3>📱 L'ESSENTIEL en un coup d'oeil</h3>
+                <div class="divider"></div>
+                <p>Votre 1er onglet est une vue résumée de votre activité, optimisée pour une consultation rapide sur mobile.</p>
+                <div class="alert bleu">🔒 <b>Rien à saisir dans cet onglet</b> — 100% automatique. (si 💼 CONTRATS et 📈 DONNÉES sont alimentés bien sûr)</div>
+                <div class="bloc">
+                    <p>Vous y trouverez :</p>
+                    <ul>
+                        <li>📅 Tous vos prochains contrats</li>
+                        <li>📊 Les chiffres du mois en cours et tous les paiements en attente</li>
+                        <li>💰 Votre situation ARE</li>
+                        <li>📈 Les totaux de l'année</li>
+                        <li>👥 Les DA à relancer</li>
+                    </ul>
+                    <div class="alert orange">ℹ️ <b>Estim. Allocs.</b> — dépend du mois saisi en B5 de l'onglet ARE. Pour voir le mois en cours, saisissez le 1er du mois en ARE!B5.</div>
+                </div>
+            </div> <!-- Balise fermée ici -->
+
+            <!-- 2. CONSEILS & ASTUCES -->
+            <div class="tab-content" id="conseils">
+                <h3>💡 Démarrage, Conseils &amp; Astuces</h3>
+                <div class="divider"></div>
+                <div class="bloc">
+                    <div class="bloc-titre">Démarrage</div>
+                    <div class="item"><span class="col-label orange">🎯</span><span class="col-desc"><b>Ajoutez vos DA dans 📈 DONNÉES (onglet vert)</b>, colonne A (en vert). Saisissez vos DA au format NOM Prénom (par exemple : "LEBLANC Juste" sans laisser d'espace après le prénom). Sans ça, la liste déroulante dans 💼 CONTRATS sera vide. Même chose pour les studios / prods, et les titres de séries ou autres (colonnes E &amp; H)</span></div>
+                    <div class="item"><span class="col-label orange">👤</span><span class="col-desc"><b>Renseignez votre profil</b> — Toujours dans 📈 DONNÉES, remplissez la zone profil : votre nom, votre année de départ dans le fichier, et votre annexe (8 ou 10). Ces informations alimentent les statistiques et le calcul ARE.</span></div>
+                    <div class="item"><span class="col-label orange">👍</span><span class="col-desc"><b>Saisissez votre premier contrat</b> — Une ligne par contrat, ne pas sauter de ligne, et ne remplir <b>que les cases vertes</b>, les autres se calculent toutes seules</span></div>
+                </div>
+                <div class="bloc">
+                    <div class="bloc-titre">⚠️ Règles essentielles</div>
+                    <div class="item"><span class="col-label orange">🚫</span><span class="col-desc"><b>Ne jamais supprimer de colonnes ou de lignes</b> — masquez-les si vous voulez les cacher. Les calculs fonctionnent même sur les lignes et colonnes masquées.</span></div>
+                    <div class="item"><span class="col-label orange">❌</span><span class="col-desc"><b>Ne pas renommer les onglets</b> — les formules et le script en dépendent.</span></div>
+                    <div class="item"><span class="col-label orange">⛔</span><span class="col-desc"><b>Ne jamais coller avec Ctrl+V</b> — utilisez toujours <b>Ctrl+Shift+V</b> (valeurs uniquement) pour éviter d'écraser les formules.</span></div>
+                </div>
+                <div class="bloc">
+                    <div class="bloc-titre">🧭 Navigation</div>
+                    <div class="item"><span class="col-label">↓</span><span class="col-desc"><b>Ctrl+Fin</b> — aller directement à la dernière ligne saisie dans CONTRATS</span></div>
+                    <div class="item"><span class="col-label">💡</span><span class="col-desc">Dans CONTRATS : pour remettre les dates dans l'ordre chronologique, utiliser le tri en A2</span></div>
+                    <div class="item"><span class="col-label">🔍</span><span class="col-desc">Utilisez l'onglet 🔍 RECHERCHE plutôt que Ctrl+F pour retrouver un contrat</span></div>
+                    <div class="item"><span class="col-label">📱</span><span class="col-desc">Consultez l'onglet 📱 L'ESSENTIEL depuis votre smartphone pour un résumé rapide</span></div>
+                </div>
+                <div class="bloc">
+                    <div class="bloc-titre">✅ Bonnes pratiques</div>
+                    <div class="item"><span class="col-label vert">✓</span><span class="col-desc">Double-clic sur les colonnes <b>A</b> (date contrat) et <b>AH</b> (date paiement) pour ouvrir le calendrier</span></div>
+                    <div class="item"><span class="col-label vert">✓</span><span class="col-desc">Ne pas laisser de lignes vides entre les contrats dans 💼 CONTRATS</span></div>
+                    <div class="item"><span class="col-label vert">✓</span><span class="col-desc">Ajouter les DA, studios et titres dans 📈 DONNÉES <b>avant</b> de les utiliser dans 💼 CONTRATS</span></div>
+                    <div class="item"><span class="col-label vert">✓</span><span class="col-desc">Faire une copie de sauvegarde mensuelle du fichier</span></div>
+                </div>
+                <div class="alert vert">✅ Si une formule disparaît par erreur, <b>pas de panique</b> — elle se remet en place automatiquement à la prochaine saisie dans la cellule.</div>
+                <div class="bloc">
+                    <div class="bloc-titre">📋 Check-list après copie d'un fichier Contrathèque (mémo développeur)</div>
+                    <div class="item"><span class="col-label orange">1</span><span class="col-desc"><b>Déclencheurs</b> — ouvrir Apps Script → lancer <b>installerDeclencheur()</b> → obligatoire, les déclencheurs ne se copient pas automatiquement</span></div>
+                    <div class="item"><span class="col-label orange">2</span><span class="col-desc"><b>Menu Bienvenue</b> — recharger la page après installerDeclencheur() pour que le menu apparaisse</span></div>
+                    <div class="item"><span class="col-label orange">3</span><span class="col-desc"><b>Formule A6 de SUIVI DA</b> — vérifier qu'elle pointe vers DONNÉES!B9:B310</span></div>
+                    <div class="item"><span class="col-label orange">4</span><span class="col-desc"><b>Formule E5 de SUIVI DA</b> — démasquer ligne 5, vérifier la formule RECHERCHEV, remasquer</span></div>
+                    <div class="item"><span class="col-label orange">5</span><span class="col-desc"><b>Colonne C de DONNÉES</b> — vérifier qu'elle est bien masquée</span></div>
+                    <div class="item"><span class="col-label orange">6</span><span class="col-desc"><b>Onglet Frais Réels</b> — supprimer si version CONTRATHEQUE simple</span></div>
+                    <div class="item"><span class="col-label orange">7</span><span class="col-desc"><b>Données utilisateur</b> — vider CONTRATS, DONNÉES, SUIVI DA avant distribution</span></div>
+                </div>
+            </div>
+
+            <!-- 3. CONTRATS -->
+            <div class="tab-content" id="contrats">
+                <h3>💼 L'onglet CONTRATS</h3>
+                <div class="divider"></div>
+                <p>C'est le coeur du fichier, une zone de saisie avec les détails de tous vos contrats et qui alimentera tous les autres onglets (Essentiel, ARE, Tableau de bord, etc).<b>Une ligne = un contrat.</b></p>
+                <p>💡 Aidez-vous des listes déroulantes signalées par un petit triangle vers le bas.</p>
+                <div class="bloc">
+                    <div class="bloc-titre">Cases vertes — à remplir</div>
+                    <div class="item"><span class="col-label">A</span><span class="col-desc"><b>Date</b> du contrat (double-clic 🗓) Si besoin, il sera possible par la suite de remettre les dates en ordre chronologique en utilisant le tri en A2.</span></div>
+                    <div class="item"><span class="col-label">C</span><span class="col-desc"><b>Genre</b> (liste déroulante 🔽) — crucial pour le calcul du salaire !</span></div>
+                    <div class="item"><span class="col-label">D</span><span class="col-desc"><b>NOM DA / Réal...</b> (liste déroulante 🔽)</span></div>
+                    <div class="item"><span class="col-label">E</span><span class="col-desc"><b>Studio / Prod</b> (liste déroulante 🔽)</span></div>
+                    <div class="item"><span class="col-label">F</span><span class="col-desc"><b>Titre</b> de la série ou du film (liste déroulante 🔽)</span></div>
+                    <div class="item"><span class="col-label">T</span><span class="col-desc"><b>Lignage</b> nombre de lignes, ou de séances pour le chant (S'il n'y a pas lieu de saisir, la cellule est grisée)</span></div>
+                     <div class="item"><span class="col-label">AC</span><span class="col-desc"><b>Salaire hors barème (tournage, théâtre, etc.)</b> reporter le montant écrit au contrat (S'il n'y a pas lieu de saisir, la cellule est grisée)</span></div>
+                    <div class="item"><span class="col-label">AD</span><span class="col-desc"><b>Droits</b> de diffusion (DAD-R), reporter le montant écrit au contrat  (S'il n'y a pas lieu de saisir, la cellule est grisée)</span></div>
+                    <div class="item"><span class="col-label">AE</span><span class="col-desc"><b>Cachets/H</b> — vide = 1 cachet (12h ARE), "3" = 3 cachets de 12h (36h), "3h" = 3h réelles (cette colonne peut être masquée si vous n'avez que des contrats à un seul cachet)</span></div>
+                    <div class="item"><span class="col-label">AF</span><span class="col-desc"><b>Salaire + droits</b> automatique : sert lors de l'actualisation mensuelle France Travail. Faire un copié/coller pour éviter erreur de saisie. 👍 🎯 Sinon, aller dans l'onglet ARE ; Il y a une vue synthétique résumée pour faciliter la déclaration mensuelle. il n'y a qu'à sélectionner le mois concerné.</span></div>
+                    <div class="item"><span class="col-label">AG</span><span class="col-desc"><b>Total salaire net</b> automatique : En vert s'il est payé, sinon en rouge. Ce montant est une estimation et peut varier de quelques € du salaire net réellement versé </span></div>
+                    <div class="item"><span class="col-label">AH</span><span class="col-desc"><b>Date de paiement</b> (double-clic 🗓) — La date se colore : 🟢 Vert = Payé dans les temps / 🔴 Rouge = Retard de paiement</span></div>
+                    <div class="item"><span class="col-label">AI</span><span class="col-desc"><b>Récap mensuel</b> automatique — survolez pour voir le détail. S'il y a des incohérences (lors de tris ou de dates ajoutées et mélangées sur des mois différents),  faire un tri avec la colonne A, puis aller dans dans le menu 📢 Bienvenue et cliquer sur récap des 2 derniers mois. Tout se remettra en place 👍.</span></div>
+                </div>
+                <div class="alert bleu">🔒 Les colonnes non vertes se calculent seules et se réparent automatiquement si modifiées par erreur.</div>
+                <div class="alert orange">Une flèche (<b style="color: #ff0000;">=></b>) apparaît dans AB ? Normal : pour Jeux Vidéo, Théâtre, Pub... il n'y a pas de forfaits au lignage. Suivez la flèche et saisissez le salaire manuellement dans la colonne AC : 'Sal. hors barèmes.'.</div>
+                <div class="alert bleu">💭 N'hésitez pas à masquer des lignes que vous n'avez plus besoin de voir. ⚠️ Ne les supprimez surtout pas !</div>
+            </div>
+
+            <!-- 4. DONNÉES -->
+            <div class="tab-content" id="donnees">
+                <h3>📈 L'onglet DONNÉES</h3>
+                <div class="divider"></div>
+                <p>La base de tout le fichier. Gérez ici vos listes déroulantes de référence.</p>
+                <div class="bloc">
+                    <div class="bloc-titre">Colonnes VERTES uniquement à remplir</div>
+                    <div class="item">
+                        <span class="col-label vert">A-C</span>
+                        <span class="col-desc">
+                            <b>Bloc DA / Réals :</b>
+                            <ul>
+                                <li><b>A — NOM DA :</b> NOM Prénom (ex: <code>LEBLANC Juste</code>) sans espace après le prénom. Le tri A-Z se fait automatiquement.</li>
+                                <li><b>B — Vu(e) le :</b> Double-cliquez pour saisir la date du dernier contact.</li>
+                                <li><b>C — Case inactif :</b> Cochez si ce DA n'exerce plus ou si vous ne retravaillez plus avec lui.</li>
+                            </ul>
+                        </span>
+                    </div>
+                    <div class="item"><span class="col-label vert">E</span><span class="col-desc"><b>Studios / Prods :</b> Saisissez en colonne E (la colonne F se trie automatiquement).</span></div>
+                    <div class="item"><span class="col-label vert">H</span><span class="col-desc"><b>Séries / Titres :</b> Saisissez en colonne H (la colonne I se trie automatiquement).</span></div>
+                </div>
+
+                <div class="alert orange">
+                    <b>⚠️ RÈGLE D'OR — POUR SUPPRIMER UNE ligne de DA proprement :</b><br>
+                    Sélectionnez <b>impérativement les 3 cellules A, B et C de la ligne concernée,</b> puis clic droit / supprimer des cellules / supprimer en décalant vers le haut.<br>
+                    <i>Pourquoi ?</i> Comme la colonne A se trie seule, si vous n'effacez que le nom, la date devient « orpheline » et est envoyée tout en bas, ce qui décale la concordance entre les dates et les noms ! En cas d'erreur, faites immédiatement <b>Ctrl+Z</b> (Annuler). SI entre temps, une case à cocher a "sauté", il faudra la réinsérer (insertion dans le menu, et case à cocher)
+                </div>
+
+                <div class="alert orange">⚠️ <b>Pas de ligne vide :</b> ajoutez toujours vos nouveaux éléments directement à la suite en bas de liste.</div>
+                
+                <div class="alert bleu">La zone <b>Profil</b> (colonne B en haut) contient votre nom, année de départ et annexe. En B3, l'année de départ est 2026 par défaut. 💭 Si vos premiers contrats saisis démarrent en 2019 par exemple, modifiez l'année en B3 et saisissez 2019.</div>
+            </div>
+
+            <!-- 5. SUIVI DA -->
+            <div class="tab-content" id="suivida">
+                <h3>👥 L'onglet SUIVI DA</h3>
+                <div class="divider"></div>
+                <p>Vue 100% automatique de votre relation avec chaque DA. Tout se remplit depuis l'onglet DONNEES et CONTRATS. Rien à saisir 👍</p>
+                <div class="bloc">
+                    <div class="item"><span class="col-label vert">E</span><span class="col-desc">Date à laquelle vous avez croisé ce DA (dernier contact).</span></div>
+                    <div class="item"><span class="col-label">F</span><span class="col-desc">Case à cocher ✓ — DA qui n'est plus en activité ou n'est plus suivi (cela filtre les DA à relancer)</span></div>
+                </div>
+                <div class="bloc">
+                    <div class="bloc-titre">Code couleur automatique (colonne D et E)</div>
+                    <div class="item"><span class="badge vert">🟢 Vert</span><span class="col-desc">Moins de 2 mois — tout va bien</span></div>
+                    <div class="item"><span class="badge orange">🟠 Orange</span><span class="col-desc">Entre 2 et 3 mois — à surveiller</span></div>
+                    <div class="item"><span class="badge rouge">🔴 Rouge</span><span class="col-desc">Plus de 3 mois — à relancer selon votre jugement</span></div>
+                </div>
+                <div class="bloc">
+                    <div class="bloc-titre">⚠️ Bon usage — à lire avant tout</div>
+                    <div class="item"><span class="col-label orange">!</span><span class="col-desc">Cet outil de suivi est une aide personnelle à la gestion de votre réseau — pas un outil de démarchage systématique.</span></div>
+                    <div class="item"><span class="col-label orange">!</span><span class="col-desc">Il n'y a <b>aucune règle</b> imposée. Chaque comédien gère sa relation avec les DA à sa façon.</span></div>
+                    <div class="item"><span class="col-label">💬</span><span class="col-desc">La pratique communément admise : un contact tous les <b>2 à 3 mois</b> — un simple bonjour en studio pourra suffire.</span></div>
+                    <div class="item"><span class="col-label vert">💡</span><span class="col-desc">Astuce : profitez d'une <b>actualité artistique à partager</b> — le contact sera plus naturel.</span></div>
+                    <div class="item"><span class="col-label">👥</span><span class="col-desc">Certains DA apprécient les contacts réguliers. D'autres moins. <b>Adaptez-vous à chaque DA.</b></span></div>
+                    <div class="item"><span class="col-label">🔴</span><span class="col-desc">Un DA en rouge ne signifie pas qu'il <b>faut</b> rappeler — il signifie simplement que le temps passe.</span></div>
+                </div>
+            </div>
+
+            <!-- 6. RECHERCHE -->
+            <div class="tab-content" id="recherche">
+                <h3>🔍 L'onglet RECHERCHE</h3>
+                <div class="divider"></div>
+                <p>Parmi tous vos contrats, retrouvez n'importe lequel en quelques secondes. 🎯 Grâce à la ligne 3, avec un ou plusieurs de ces différents critères de filtres, combinés ou non (par Domaine, année, mois, etc.). Par ex, en faisant une recherche domaine : 'studio' et en indiquantle studio recherché, vous obtenez tous les contrats réalisés avec ce studio, ainsi que la plateforme de téléchargement des paies correspondante</p>
+                <div class="bloc">
+                    <div class="bloc-titre">Zone de saisie — ligne 3</div>
+                    <div class="item"><span class="col-label">A3</span><span class="col-desc">Choisissez le critère (DA, Studio, Titre, Genre...)</span></div>
+                    <div class="item"><span class="col-label">B3</span><span class="col-desc">Tapez votre recherche</span></div>
+                    <div class="item"><span class="col-label">D3</span><span class="col-desc">Mois (optionnel)</span></div>
+                    <div class="item"><span class="col-label">E3</span><span class="col-desc">Année (optionnel)</span></div>
+                    <div class="item"><span class="col-label">F3</span><span class="col-desc">Payé ? OUI / NON / TOUS (optionnel aussi)</span></div>
+                </div>
+                <div class="alert bleu">👍 La cellule <b>I3</b> (fond rosé) affiche le total des montants non encore perçus sur les résultats filtrés, tandis qu'en K3, avec une recherche par studio vous aurez la plateforme de téléchargement des paies correspondante.</div>
+            </div>
+
+            <!-- 7. ARE -->
+            <div class="tab-content" id="are">
+                <h3>💰 L'onglet ARE</h3>
+                <div class="divider"></div>
+                <p>2 tableaux proposés :</p>
+                <p>1/ Simulation de vos allocations chômage (annexe 10). 2/ Aide à la déclaration mensuelle</p>
+                <div class="alert orange">📌 <b>Franchise CP :</b> les jours de "franchise congés payés" appliqués par France Travail (à retrouver sur vore notification d'admission) sont à saisir en B40 — et en général, l'estimation est juste au centime près 🎯</div>
+                <div class="bloc">
+                    <div class="bloc-titre">Cellules saisissables</div>
+                    <div class="item"><span class="col-label vert">B5</span><span class="col-desc"><b>— Mois à simuler pour l'estimation mensuelle (utilisez la liste déroulante ou tapez les 1ères lettres)</b></span></div>
+                    <div class="item"><span class="col-label vert">B12</span><span class="col-desc"><b>2 Modes d'analyse possibles :</b><br>
+                        • <b>Mode "Période en cours (automatique)" :</b> Se cale dynamiquement sur le dernier contrat enregistré pour calculer les 12 derniers mois glissants. Idéal pour calculer votre allocation mensuelle en temps réel sur le mois saisi en H4.<br>
+                        • <b>Mode "Date spécifique (simulation)" :</b> Fige le calcul sur les 12 mois précédant la date anniversaire (FCT) saisie en B13. Idéal pour simuler vos prochains droits et comparer vos allocations avec une notification officielle.</span></div>
+                    <div class="item"><span class="col-label vert">B13</span><span class="col-desc"><b>FCT manuelle = votre date anniversaire</b> — point de départ des 12 mois. À renseigner dans tous les cas : elle sert de repère fixe en mode simulation, et est ignorée en mode automatique.</span></div>
+                    <div class="item"><span class="col-label vert">B14</span><span class="col-desc"><b> — Date de simulation <b>En option, pour tester un renouvellement anticipé</b> à saisir ici. Si vide, le fichier prendra la date anniversaire de B13 par défaut.</span></div>
+                    <div class="item"><span class="col-label vert">B21</span><span class="col-desc">ICCP — relevé annuel Congés Spectacles. N'impacte que le 1er mois d'indemnisation.</span></div>
+                    <div class="item"><span class="col-label vert">B22</span><span class="col-desc">Prime de licenciement au-delà du légal — très rare en doublage, laisser vide si rien reçu.</span></div>
+                    <div class="item"><span class="col-label vert">B34</span><span class="col-desc">AJ nette connue (optionnel) — depuis votre notification d'admission France Travail.</span></div>
+                    <div class="item"><span class="col-label vert">B40</span><span class="col-desc">— Franchise congés payés (jours) : si vous avez reçu une notification d'admission France Travail, saisissez le nombre de jours (calculés à partir des jours travaillés dans la période).</span></div>
+                </div>
+                <div class="alert vert">📌 PRATIQUE : à droite, n'hésitez pas à utiliser le tableau sur fond jaune est proposé pour faciliter la vue sur vos contrats lors de votre déclaration mensuelle. (Sélectionnez le mois en H4, soit avec la liste déroulante, soit en tapant les premières lettres du mois 😉)</div>
+                <div class="alert bleu">ℹ️ Le SR est calculé sur les salaires bruts uniquement, hors droits de diffusion — conformément au calcul France Travail.</div>
+            </div>
+
+            <!-- 8. TABLEAU DE BORD -->
+            <div class="tab-content" id="tdb">
+                <h3>📊 TABLEAU DE BORD</h3>
+                <div class="divider"></div>
+                <p>Vos statistiques générales en un coup d'œil.</p>
+                <div class="alert bleu">🔒 <b>Rien à saisir dans cet onglet</b> — 100% automatique.</div>
+                <div class="bloc">
+                    <div class="bloc-titre">Ce que vous y trouverez</div>
+                    <div class="item"><span class="col-label">📅</span><span class="col-desc">Salaires par année depuis votre début (pensez à vérifier l'année en B3 dans DONNÉES)</span></div>
+                    <div class="item"><span class="col-label">👥</span><span class="col-desc">Vos DA, réals, etc. les plus fréquents</span></div>
+                    <div class="item"><span class="col-label">🏢</span><span class="col-desc">Studios / Prods habituels</span></div>
+                </div>
+            </div>
+
+            <!-- 9. STATS MENSUELLES -->
+            <div class="tab-content" id="stats">
+                <h3>📅 STATS MENSUELLES</h3>
+                <div class="divider"></div>
+                <p>Statistiques mois par mois, année par année. Semi automatique</p>
+                <div class="bloc">
+                    <div class="bloc-titre">Cellules jaunes modifiables, combinées ou non — ligne 21</div>
+                    <div class="item"><span class="col-label">Studio</span><span class="col-desc">Filtrer les stats par studio, prods, etc.</span></div>
+                    <div class="item"><span class="col-label">DA</span><span class="col-desc">Filtrer les stats par noms de DA, réals, etc.</span></div>
+                </div>
+                <div class="alert bleu">Laissez les cellules jaunes vides pour voir les totaux globaux.</div>
+            </div>
+
+            <!-- 10. FRAIS RÉELS -->
+            <div class="tab-content" id="frais">
+                <h3>🧾 Frais Réels</h3>
+                <div class="divider"></div>
+                <p>Calcul de vos frais professionnels déductibles pour votre déclaration d'impôts.</p>
+                <div class="alert bleu">Saisissez uniquement dans les cases en vert clair. Le fichier compare automatiquement les 4 options et indique la plus avantageuse.</div>
+                <div class="bloc">
+                    <div class="bloc-titre">Profil à renseigner</div>
+                    <div class="item"><span class="col-label vert">Comédien</span><span class="col-desc">Active le forfait 5% (vêtements, coiffure, téléphone...) — aucun justificatif requis</span></div>
+                    <div class="item"><span class="col-label vert">Musicien</span><span class="col-desc">Active le forfait 14% (instruments, partitions, cours, kiné, ostéo...) — aucun justificatif requis</span></div>
+                </div>
+                <div class="bloc">
+                    <div class="bloc-titre">4 options comparées automatiquement</div>
+                    <div class="item"><span class="badge bleu">A</span><span class="col-desc">Abattement 10% — option par défaut de l'administration</span></div>
+                    <div class="item"><span class="badge vert">B</span><span class="col-desc">Forfaits seuls (5% et/ou 14%) — sans justificatifs</span></div>
+                    <div class="item"><span class="badge orange">C</span><span class="col-desc">Forfaits + frais réels détaillés</span></div>
+                    <div class="item"><span class="badge rouge">D</span><span class="col-desc">Frais réels purs uniquement</span></div>
+                </div>
+            </div>
+
+      <!-- 11. AIDE & LIENS -->
+            <div class="tab-content" id="aide">
+                <h3>💡 Aide &amp; Liens</h3>
+                <div class="divider"></div>
+                <p>Retrouvez ci-dessous les ressources de référence, collectifs, outils et informations sur les droits et protections face à l'IA.</p>
+
+                <!-- BLOC 1 : RESSOURCES & OUTILS COMÉDIENS -->
+                <div class="bloc">
+                    <div class="bloc-titre">🎙️ RESSOURCES &amp; OUTILS COMÉDIENS</div>
+                    <div class="item">
+                        <span class="col-label vert">🔗</span>
+                        <span class="col-desc">
+                            <a href="https://destresorsdevoix.fr/" target="_blank" rel="noopener noreferrer"><b>Des Trésors de voix</b></a> — Plateforme d'aide aux comédiens de doublage.
+                        </span>
+                    </div>
+                    <div class="item">
+                        <span class="col-label vert">🔗</span>
+                        <span class="col-desc">
+                            <a href="https://lacavernedesdemos.cinecomediens.com/" target="_blank" rel="noopener noreferrer"><b>La caverne des démos</b></a> — Plateforme de référence de démos vocales sécurisées.
+                        </span>
+                    </div>
+                    <div class="item">
+                        <span class="col-label vert">💬</span>
+                        <span class="col-desc">
+                            <a href="mailto:tpmvfsurdiscord@gmail.com?subject=discord&amp;body=Bonjour,%0D%0Aj'aimerais%20m'inscrire%20sur%20le%20discord%20tpmvf.%0D%0AMerci%20de%20me%20donner%20les%20indications."><b>Serveur Discord TouchePasMaVF</b></a> — Envoyer un mail pour demander votre inscription au serveur Discord.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- BLOC 2 : PROTECTIONS IA & DAD-R -->
+                <div class="bloc" style="background: #fff8e1; border-color: #ffe082;">
+                    <div class="bloc-titre" style="color: #b78103;">🤖 AUTRES LIENS UTILES / PROTECTIONS IA</div>
+                    <div class="item">
+                        <span class="col-label orange">🔗</span>
+                        <span class="col-desc">
+                            <a href="https://rslmedia.org/" target="_blank" rel="noopener noreferrer"><b>RSL Media — Non-consentement IA</b></a> — Déclaration et droit d'opposition officiels à l'aspiration des données par l'IA.
+                        </span>
+                    </div>
+                    <div class="item">
+                        <span class="col-label orange">📄</span>
+                        <span class="col-desc">
+                            <a href="https://drive.google.com/file/d/1bOO-gZET_Rvtiw-hnB87sL4L_PmsCoDh/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><b>Clause IA Jeux Vidéo (Intersyndicale / Les Voix)</b></a> — Modèle de clause de protection contre l'IA pour le Jeu Vidéo.
+                        </span>
+                    </div>
+                    <div class="item">
+                        <span class="col-label orange">📊</span>
+                        <span class="col-desc">
+                            <a href="https://docs.google.com/document/d/1rCYFxplxhkOnCcZ5i2y7YBYGoWzgQmD7mEtggllM4zI/edit?tab=t.0" target="_blank" rel="noopener noreferrer"><b>Tableau Comparatif Clauses Jeux Vidéo</b></a> — Document comparatif des clauses contractuelles en Jeu Vidéo.
+                        </span>
+                    </div>
+                    <div class="item">
+                        <span class="col-label orange">📄</span>
+                        <span class="col-desc">
+                            <a href="https://drive.google.com/file/d/1oaPRDDXnyqcOCGZWg7W7dKd36IpG5I14/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><b>Doublage et DAD-R face à l'IA</b></a> — Fiche d'information de nos droits DAD-R face aux enjeux IA par Yumi Fujimori et Nicolas Dangoise.
+                        </span>
+                    </div>
+                    <div class="item">
+                        <span class="col-label orange">📘</span>
+                        <span class="col-desc">
+                            <a href="https://drive.google.com/file/d/1xFpdgj8KA8JDRBYQ1OEq98g2bHG67A7i/view?usp=sharing" target="_blank" rel="noopener noreferrer"><b>Le B.A. BA de l'IA par l'Adami</b></a> — Guide pédagogique sur les fondamentaux et aspects juridiques de l'IA.
+                        </span>
+                    </div>
+                    <div class="item">
+                        <span class="col-label orange">📁</span>
+                        <span class="col-desc">
+                            <a href="https://docs.google.com/spreadsheets/d/1Y7EuzafchjtkpXqHzDVfilGI4g1RdSLI/edit?usp=sharing&amp;ouid=112250988956496180386&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer"><b>Fichier AGIR face à l'IA (Ressources)</b></a> — Répertoire partagé de ressources documentaires et d'actions.
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VERSION EXCEL -->
+            <div class="tab-content" id="excel">
+                <h3>⊞ Conseils Excel</h3>
+                <div class="divider"></div>
+                <p>Si vous utilisez Contrathèque sous Microsoft Excel au lieu de Google Sheets :</p>
+                <div class="alert bleu">Les macros doivent être activées à l'ouverture du fichier pour bénéficier des fonctions automatisées.</div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.tab-btn').forEach(button => {
+        button.addEventListener('click', () => {
+            const tabId = button.getAttribute('data-tab');
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            button.classList.add('active');
+            const targetContent = document.getElementById(tabId);
+            if (targetContent) targetContent.classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>
+```[cite: 1]
